@@ -448,6 +448,13 @@ body{background:#e8f4ff;color:#143d78}
 
 /* Suppression du trait sous la navigation principale. */
 .site-nav{border-bottom:0!important;box-shadow:none!important}
+
+/* Accès direct à Mon Nuage, en bas à gauche, en face du bouton musical. */
+.nuage-float{position:fixed;left:18px;bottom:22px;z-index:10000;display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #c8dff2;border-radius:999px;background:rgba(248,252,255,.96);color:#174b83;text-decoration:none;font:650 14px/1.2 system-ui,sans-serif;box-shadow:0 7px 22px rgba(32,87,143,.18);backdrop-filter:blur(10px)}
+.nuage-float:hover{transform:translateY(-2px);background:#e8f4ff}
+.nuage-float-icon{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#dceeff;color:#1768ad;font-size:15px}
+@media(max-width:700px){.nuage-float{left:12px;bottom:22px;padding:9px 12px;font-size:13px}.nuage-float-icon{width:21px;height:21px}}
+
 </style>
 </head>
 <body>
@@ -527,7 +534,7 @@ body{background:#e8f4ff;color:#143d78}
       <h2>Mes autres sites</h2>
       <p>Retrouvez mes autres espaces en un clic.</p>
       <div class="other-sites-list">
-        <div class="other-sites-item"><b>Mes Documents</b><span>Votre espace pour retrouver et organiser vos documents, photos et souvenirs.</span><a href="https://mes-documents.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer">Accéder</a></div>
+        <div class="other-sites-item"><b>Mon Nuage</b><span>Votre espace cloud pour retrouver et organiser vos documents, photos et souvenirs.</span><a href="https://mes-documents.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer">Accéder à Mon Nuage</a></div>
         <div class="other-sites-item"><b>Ma Gestion Web</b><span>Présentation de Ma Gestion et accès à votre application.</span><a href="https://ma-gestion-web.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer">Accéder</a></div>
         <div class="other-sites-item"><b>BLEU PRO</b><span>Espace de présentation et d’accès à l’application.</span><a href="https://bleu-pro.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer">Accéder</a></div>
         <div class="other-sites-item"><b>Espace Créatif</b><span>Un espace dédié à l’écriture, à la musique et aux créations.</span><a href="https://espace-creatif.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer">Accéder</a></div>
@@ -554,6 +561,8 @@ body{background:#e8f4ff;color:#143d78}
       </div>
     </section>
   </main>
+
+  <a class="nuage-float" href="https://mes-documents.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Mon Nuage"><span class="nuage-float-icon" aria-hidden="true">☁</span><span>Mon Nuage</span></a>
 
   <button class="music-float" type="button" data-music-open aria-label="Ouvrir Mon Espace Musique" aria-haspopup="dialog" aria-controls="music-modal" aria-expanded="false">♫</button>
 
