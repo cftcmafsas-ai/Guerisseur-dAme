@@ -453,11 +453,7 @@ body{background:#e8f4ff;color:#143d78}
 /* Suppression du trait sous la navigation principale. */
 .site-nav{border-bottom:0!important;box-shadow:none!important}
 
-/* Accès direct à Mon Nuage, en bas à gauche, en face du bouton musical. */
-.nuage-float{position:fixed;left:18px;bottom:22px;z-index:10000;display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #c8dff2;border-radius:999px;background:rgba(248,252,255,.96);color:#174b83;text-decoration:none;font:650 14px/1.2 system-ui,sans-serif;box-shadow:0 7px 22px rgba(32,87,143,.18);backdrop-filter:blur(10px)}
-.nuage-float:hover{transform:translateY(-2px);background:#e8f4ff}
-.nuage-float-icon{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#dceeff;color:#1768ad;font-size:15px}
-@media(max-width:700px){.nuage-float{left:12px;bottom:22px;padding:9px 12px;font-size:13px}.nuage-float-icon{width:21px;height:21px}}
+}
 
 </style>
 </head>
@@ -565,10 +561,7 @@ body{background:#e8f4ff;color:#143d78}
       </div>
     </section>
   </main>
-
-  <a class="nuage-float" href="https://mes-documents.rodolphetorres.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Mon Nuage"><span class="nuage-float-icon" aria-hidden="true">☁</span><span>Mon Nuage</span></a>
-
-  <button class="music-float" type="button" data-music-open aria-label="Ouvrir Mon Espace Musique" aria-haspopup="dialog" aria-controls="music-modal" aria-expanded="false">♫</button>
+<button class="music-float" type="button" data-music-open aria-label="Ouvrir Mon Espace Musique" aria-haspopup="dialog" aria-controls="music-modal" aria-expanded="false">♫</button>
 
   <div id="music-modal" class="music-modal" role="dialog" aria-modal="true" aria-labelledby="music-modal-title" hidden>
     <button class="music-backdrop" type="button" data-music-close aria-label="Fermer la fenêtre musicale"></button>
