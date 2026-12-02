@@ -624,5 +624,22 @@ body{background:#e8f4ff;color:#143d78}
   </script>
   <script src="pastel-theme.js"></script>
   <script src="project-sites-nav.js"></script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>
+window.MON_UNIVERS_SSO_READY=(async()=>{
+ const params=new URLSearchParams(location.hash.slice(1)),tokenHash=params.get('token_hash');
+ if(!tokenHash||params.get('type')!=='magiclink')return null;
+ history.replaceState(null,'',location.pathname+location.search);
+ const central=window.supabase.createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
+ if(error)throw error;
+ const {data:userData,error:userError}=await central.auth.getUser();
+ if(userError||!userData.user)throw new Error('Session Mon Univers invalide.');
+ const {data:access,error:accessError}=await central.from('app_access').select('access_level,managed_apps!inner(slug)').eq('user_id',userData.user.id).eq('managed_apps.slug','guerisseur-de-lame').maybeSingle();
+ if(accessError)throw accessError;
+ if(!access||!['admin','user','viewer'].includes(access.access_level))throw new Error('Accès Guérisseur de l’Âme non autorisé dans Mon Univers.');
+ window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:userData.user,access:access.access_level}}));
+ return userData.user;
+})().catch(error=>{console.error('Connexion Mon Univers :',error);document.body.insertAdjacentHTML('afterbegin','<p role="alert" style="position:fixed;z-index:99999;top:12px;left:12px;right:12px;padding:14px;background:#fff0f0;color:#7a1820;border-radius:12px">Connexion Mon Univers non finalisée : '+String(error.message||error).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>');throw error;});
+})();
+</script></body>
 </html>
