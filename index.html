@@ -639,6 +639,5 @@ window.MON_UNIVERS_SSO_READY=(async()=>{
  if(!access||!['admin','user','viewer'].includes(access.access_level))throw new Error('Accès Guérisseur de l’Âme non autorisé dans Mon Univers.');
  window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:userData.user,access:access.access_level}}));
  return userData.user;
-})().catch(error=>{console.error('Connexion Mon Univers :',error);document.body.insertAdjacentHTML('afterbegin','<p role="alert" style="position:fixed;z-index:99999;top:12px;left:12px;right:12px;padding:14px;background:#fff0f0;color:#7a1820;border-radius:12px">Connexion Mon Univers non finalisée : '+String(error.message||error).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>');throw error;});
-}</script></body>
+})().catch(error=>{console.error('Connexion Mon Univers :',error);document.body.insertAdjacentHTML('afterbegin','<p role="alert" style="position:fixed;z-index:99999;top:12px;left:12px;right:12px;padding:14px;background:#fff0f0;color:#7a1820;border-radius:12px">Connexion Mon Univers non finalisée : '+String(error.message||error).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>');throw error;});</script></body>
 </html>
