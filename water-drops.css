@@ -1,0 +1,66 @@
+/* Animation des gouttes d'eau sur le nénuphar de l'accueil */
+.hero-scene-images .lotus-water-drops{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hero-scene-images .lotus-drop{
+  position:absolute;
+  left:var(--drop-x);
+  top:var(--drop-y);
+  display:block;
+  width:var(--drop-size,10px);
+  height:calc(var(--drop-size,10px) * 1.48);
+  opacity:0;
+  clip-path:polygon(50% 0%,64% 22%,91% 58%,100% 74%,95% 87%,82% 97%,62% 100%,38% 100%,18% 97%,5% 87%,0 74%,9% 58%,36% 22%);
+  background:linear-gradient(145deg,rgba(255,255,255,.98) 2%,rgba(204,239,255,.94) 42%,rgba(83,166,218,.88) 100%);
+  filter:drop-shadow(0 1px 4px rgba(47,126,180,.34));
+  transform-origin:50% 0;
+  animation:lotus-drop-fall var(--drop-duration,4.4s) linear var(--drop-delay,0s) infinite;
+  will-change:transform,opacity;
+}
+.hero-scene-images .lotus-drop::after{
+  content:"";
+  position:absolute;
+  left:23%;
+  top:17%;
+  width:25%;
+  height:30%;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  filter:blur(.25px);
+}
+.hero-scene-images .lotus-drop--one{
+  --drop-x:11.5%;--drop-y:13%;--drop-size:10px;--drop-duration:4.8s;--drop-delay:-1.7s;--drop-fall:clamp(145px,27vh,270px);--drop-drift:3px;
+}
+.hero-scene-images .lotus-drop--two{
+  --drop-x:25.5%;--drop-y:16%;--drop-size:9px;--drop-duration:4.1s;--drop-delay:-.8s;--drop-fall:clamp(135px,24vh,240px);--drop-drift:-2px;
+}
+.hero-scene-images .lotus-drop--three{
+  --drop-x:27.5%;--drop-y:24%;--drop-size:11px;--drop-duration:5.2s;--drop-delay:-3.1s;--drop-fall:clamp(150px,29vh,285px);--drop-drift:4px;
+}
+.hero-scene-images .lotus-drop--four{
+  --drop-x:21%;--drop-y:31%;--drop-size:8px;--drop-duration:3.8s;--drop-delay:-2.2s;--drop-fall:clamp(125px,22vh,220px);--drop-drift:-3px;
+}
+.hero-scene-images .lotus-drop--five{
+  --drop-x:20%;--drop-y:40%;--drop-size:10px;--drop-duration:4.6s;--drop-delay:-.3s;--drop-fall:clamp(115px,20vh,205px);--drop-drift:2px;
+}
+.hero-scene-images .lotus-drop--six{
+  --drop-x:7.5%;--drop-y:26%;--drop-size:7px;--drop-duration:4.3s;--drop-delay:-2.8s;--drop-fall:clamp(140px,25vh,250px);--drop-drift:-2px;
+}
+@keyframes lotus-drop-fall{
+  0%{opacity:0;transform:translate3d(0,-7px,0) scale(.68,.78)}
+  7%{opacity:.98;transform:translate3d(0,0,0) scale(1,1)}
+  70%{opacity:.92;transform:translate3d(var(--drop-drift),var(--drop-fall),0) scale(.82,1.12)}
+  88%{opacity:.34;transform:translate3d(calc(var(--drop-drift) * 1.25),calc(var(--drop-fall) + 22px),0) scale(.58,1.3)}
+  100%{opacity:0;transform:translate3d(calc(var(--drop-drift) * 1.4),calc(var(--drop-fall) + 38px),0) scale(.35,.62)}
+}
+@media(max-width:560px){
+  /* Sur petit écran, le cadrage de la photo coupe les feuilles situées à gauche. */
+  .hero-scene-images .lotus-water-drops{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-scene-images .lotus-drop{animation:none;opacity:0;will-change:auto}
+}
