@@ -34,3 +34,15 @@
  @keyframes waterfall-d{0%,20%{transform:translateY(0) rotate(-45deg) scale(.7);opacity:0}25%{opacity:.9}79%{transform:translateY(100px) rotate(-45deg) scale(1);opacity:.85}100%{transform:translateY(135px) rotate(-45deg) scale(.8);opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){.water-drop{animation:none!important;opacity:.95!important}}
+
+/* Quatre gouttes supplémentaires, décalées pour enrichir la chute sans la surcharger. */
+.water-drop--e{left:6%;top:34%;width:14px;height:19px;animation:waterfall-a 5.2s ease-in infinite;animation-delay:-2.1s}
+.water-drop--f{left:18%;top:18%;width:17px;height:23px;animation:waterfall-b 5.8s ease-in infinite;animation-delay:-3.4s}
+.water-drop--g{left:33%;top:42%;width:13px;height:18px;animation:waterfall-c 4.9s ease-in infinite;animation-delay:-1.6s}
+.water-drop--h{left:45%;top:27%;width:16px;height:22px;animation:waterfall-d 5.5s ease-in infinite;animation-delay:-2.8s}
+@media(max-width:560px){
+ .water-drop--e{left:7%;top:24%}
+ .water-drop--f{left:25%;top:11%}
+ .water-drop--g{left:42%;top:31%}
+ .water-drop--h{left:55%;top:18%}
+}
