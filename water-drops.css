@@ -1,66 +1,54 @@
-/* Animation des gouttes d'eau sur le nénuphar de l'accueil */
+/* Gouttes authentiques prélevées visuellement dans la photo du nénuphar.
+   Chaque calque reprend les pixels de la photo originale : aucune goutte artificielle. */
+.hero-scene-images{position:absolute}
 .hero-scene-images .lotus-water-drops{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  overflow:hidden;
-  pointer-events:none;
+  position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;
 }
-.hero-scene-images .lotus-drop{
-  position:absolute;
-  left:var(--drop-x);
-  top:var(--drop-y);
-  display:block;
-  width:var(--drop-size,10px);
-  height:calc(var(--drop-size,10px) * 1.48);
-  opacity:0;
-  clip-path:polygon(50% 0%,64% 22%,91% 58%,100% 74%,95% 87%,82% 97%,62% 100%,38% 100%,18% 97%,5% 87%,0 74%,9% 58%,36% 22%);
-  background:linear-gradient(145deg,rgba(255,255,255,.98) 2%,rgba(204,239,255,.94) 42%,rgba(83,166,218,.88) 100%);
-  filter:drop-shadow(0 1px 4px rgba(47,126,180,.34));
-  transform-origin:50% 0;
-  animation:lotus-drop-fall var(--drop-duration,4.4s) linear var(--drop-delay,0s) infinite;
-  will-change:transform,opacity;
+.hero-scene-images .lotus-drop-original{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 55%;
+  opacity:.98;pointer-events:none;will-change:transform;
+  filter:drop-shadow(0 2px 3px rgba(30,90,120,.18));
 }
-.hero-scene-images .lotus-drop::after{
-  content:"";
-  position:absolute;
-  left:23%;
-  top:17%;
-  width:25%;
-  height:30%;
-  border-radius:50%;
-  background:rgba(255,255,255,.9);
-  filter:blur(.25px);
+.hero-scene-images .lotus-drop-original--a{
+  clip-path:polygon(9.1% 22%,12.1% 22%,12.1% 30%,9.1% 30%);
+  animation:real-lotus-drop-a 4.8s ease-in infinite;
 }
-.hero-scene-images .lotus-drop--one{
-  --drop-x:11.5%;--drop-y:13%;--drop-size:10px;--drop-duration:4.8s;--drop-delay:-1.7s;--drop-fall:clamp(145px,27vh,270px);--drop-drift:3px;
+.hero-scene-images .lotus-drop-original--b{
+  clip-path:polygon(25% 28%,28.2% 28%,28.2% 36%,25% 36%);
+  animation:real-lotus-drop-b 5.4s ease-in infinite;
 }
-.hero-scene-images .lotus-drop--two{
-  --drop-x:25.5%;--drop-y:16%;--drop-size:9px;--drop-duration:4.1s;--drop-delay:-.8s;--drop-fall:clamp(135px,24vh,240px);--drop-drift:-2px;
+.hero-scene-images .lotus-drop-original--c{
+  clip-path:polygon(20.3% 45%,23.8% 45%,23.8% 54%,20.3% 54%);
+  animation:real-lotus-drop-c 4.5s ease-in infinite;
 }
-.hero-scene-images .lotus-drop--three{
-  --drop-x:27.5%;--drop-y:24%;--drop-size:11px;--drop-duration:5.2s;--drop-delay:-3.1s;--drop-fall:clamp(150px,29vh,285px);--drop-drift:4px;
+@keyframes real-lotus-drop-a{
+  0%,8%{transform:translateY(0);opacity:0}
+  12%{opacity:1}
+  78%{transform:translateY(135px);opacity:1}
+  100%{transform:translateY(180px);opacity:0}
 }
-.hero-scene-images .lotus-drop--four{
-  --drop-x:21%;--drop-y:31%;--drop-size:8px;--drop-duration:3.8s;--drop-delay:-2.2s;--drop-fall:clamp(125px,22vh,220px);--drop-drift:-3px;
+@keyframes real-lotus-drop-b{
+  0%,12%{transform:translateY(0);opacity:0}
+  17%{opacity:1}
+  80%{transform:translateY(150px);opacity:1}
+  100%{transform:translateY(195px);opacity:0}
 }
-.hero-scene-images .lotus-drop--five{
-  --drop-x:20%;--drop-y:40%;--drop-size:10px;--drop-duration:4.6s;--drop-delay:-.3s;--drop-fall:clamp(115px,20vh,205px);--drop-drift:2px;
-}
-.hero-scene-images .lotus-drop--six{
-  --drop-x:7.5%;--drop-y:26%;--drop-size:7px;--drop-duration:4.3s;--drop-delay:-2.8s;--drop-fall:clamp(140px,25vh,250px);--drop-drift:-2px;
-}
-@keyframes lotus-drop-fall{
-  0%{opacity:0;transform:translate3d(0,-7px,0) scale(.68,.78)}
-  7%{opacity:.98;transform:translate3d(0,0,0) scale(1,1)}
-  70%{opacity:.92;transform:translate3d(var(--drop-drift),var(--drop-fall),0) scale(.82,1.12)}
-  88%{opacity:.34;transform:translate3d(calc(var(--drop-drift) * 1.25),calc(var(--drop-fall) + 22px),0) scale(.58,1.3)}
-  100%{opacity:0;transform:translate3d(calc(var(--drop-drift) * 1.4),calc(var(--drop-fall) + 38px),0) scale(.35,.62)}
+@keyframes real-lotus-drop-c{
+  0%,5%{transform:translateY(0);opacity:0}
+  10%{opacity:1}
+  76%{transform:translateY(125px);opacity:1}
+  100%{transform:translateY(170px);opacity:0}
 }
 @media(max-width:560px){
-  /* Sur petit écran, le cadrage de la photo coupe les feuilles situées à gauche. */
-  .hero-scene-images .lotus-water-drops{display:none}
+  .hero-scene-images .lotus-drop-original{object-position:30% center}
+  .hero-scene-images .lotus-drop-original--a{clip-path:polygon(10% 12%,15% 12%,15% 23%,10% 23%)}
+  .hero-scene-images .lotus-drop-original--b{clip-path:polygon(34% 17%,40% 17%,40% 27%,34% 27%)}
+  .hero-scene-images .lotus-drop-original--c{clip-path:polygon(28% 32%,34% 32%,34% 43%,28% 43%)}
+  @keyframes real-lotus-drop-a{0%,8%{transform:translateY(0);opacity:0}12%{opacity:1}78%{transform:translateY(105px);opacity:1}100%{transform:translateY(145px);opacity:0}}
+  @keyframes real-lotus-drop-b{0%,12%{transform:translateY(0);opacity:0}17%{opacity:1}80%{transform:translateY(115px);opacity:1}100%{transform:translateY(155px);opacity:0}}
+  @keyframes real-lotus-drop-c{0%,5%{transform:translateY(0);opacity:0}10%{opacity:1}76%{transform:translateY(95px);opacity:1}100%{transform:translateY(135px);opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-scene-images .lotus-drop{animation:none;opacity:0;will-change:auto}
+  .hero-scene-images .lotus-drop-original{animation:none!important;opacity:0!important}
 }
