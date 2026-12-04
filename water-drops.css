@@ -1,89 +1,36 @@
-/* Gouttes authentiques prélevées visuellement dans la photo du nénuphar.
-   Les calques reprennent les pixels de la photo originale : aucune bulle ni goutte artificielle. */
-
-/* Le décor et les gouttes restent AU-DESSUS du fond de la section.
-   Le z-index:-1 précédent plaçait toute la scène derrière le fond du hero :
-   les gouttes existaient dans le HTML mais étaient invisibles. */
+/* Gouttes d'eau translucides avec volume, reflets et chute verticale. */
 .hero-main{isolation:isolate}
-.hero-scene-images{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  overflow:hidden;
+.hero-scene-images{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-scene-images .scene-nenuphar{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.48}
+.hero-main .hero-content{position:relative;z-index:2}
+.hero-scene-images .lotus-water-drops{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.water-drop{
+  position:absolute;display:block;width:19px;height:25px;
+  border-radius:55% 55% 58% 8%;
+  transform:rotate(-45deg);
+  background:
+    radial-gradient(ellipse at 34% 27%,rgba(255,255,255,.98) 0 7%,rgba(255,255,255,.58) 9%,transparent 25%),
+    radial-gradient(ellipse at 68% 76%,rgba(62,139,194,.22),transparent 48%),
+    linear-gradient(135deg,rgba(255,255,255,.82),rgba(176,222,250,.42) 48%,rgba(255,255,255,.78));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset -2px -3px 5px rgba(67,135,184,.16),inset 2px 2px 4px rgba(255,255,255,.9),0 3px 8px rgba(45,105,153,.18);
+  opacity:0;will-change:transform,opacity;
 }
-.hero-scene-images .scene-nenuphar{
-  position:absolute;
-  inset:0;
-  z-index:0;
-}
-.hero-scene-images .lotus-water-drops{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  overflow:hidden;
-  pointer-events:none;
-}
-.hero-main .hero-content{
-  position:relative;
-  z-index:2;
-}
-.hero-scene-images .lotus-drop-original{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 55%;
-  opacity:.98;
-  pointer-events:none;
-  will-change:transform,opacity;
-  filter:drop-shadow(0 2px 3px rgba(30,90,120,.18));
-}
-.hero-scene-images .lotus-drop-original--a{
-  clip-path:polygon(10.6% 22%,11.2% 23.3%,11.8% 25%,12.1% 26.8%,12% 28.1%,11.3% 29.2%,10.6% 30%,9.9% 29.2%,9.2% 28.1%,9.1% 26.8%,9.4% 25%,10% 23.3%);
-  animation:real-lotus-drop-a 4.8s ease-in infinite;
-}
-.hero-scene-images .lotus-drop-original--b{
-  clip-path:polygon(26.6% 28%,27.2% 29.3%,27.9% 31%,28.2% 32.8%,28.1% 34.1%,27.4% 35.2%,26.6% 36%,25.9% 35.2%,25.2% 34.1%,25% 32.8%,25.3% 31%,26% 29.3%);
-  animation:real-lotus-drop-b 5.4s ease-in infinite;
-}
-.hero-scene-images .lotus-drop-original--c{
-  clip-path:polygon(22.05% 45%,22.7% 46.5%,23.4% 48.4%,23.8% 50.5%,23.6% 52.1%,22.9% 53.2%,22.05% 54%,21.2% 53.2%,20.5% 52.1%,20.3% 50.5%,20.7% 48.4%,21.4% 46.5%);
-  animation:real-lotus-drop-c 4.5s ease-in infinite;
-}
-@keyframes real-lotus-drop-a{
-  0%,8%{transform:translateY(0);opacity:0}
-  12%{opacity:1}
-  78%{transform:translateY(135px);opacity:1}
-  100%{transform:translateY(180px);opacity:0}
-}
-@keyframes real-lotus-drop-b{
-  0%,12%{transform:translateY(0);opacity:0}
-  17%{opacity:1}
-  80%{transform:translateY(150px);opacity:1}
-  100%{transform:translateY(195px);opacity:0}
-}
-@keyframes real-lotus-drop-c{
-  0%,5%{transform:translateY(0);opacity:0}
-  10%{opacity:1}
-  76%{transform:translateY(125px);opacity:1}
-  100%{transform:translateY(170px);opacity:0}
-}
+.water-drop:before{content:"";position:absolute;width:4px;height:9px;left:4px;top:5px;border-radius:50%;background:rgba(255,255,255,.88);filter:blur(.3px);transform:rotate(12deg)}
+.water-drop:after{content:"";position:absolute;width:3px;height:3px;right:4px;bottom:5px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 4px rgba(255,255,255,.8)}
+.water-drop--a{left:11%;top:24%;animation:waterfall-a 4.8s ease-in infinite}
+.water-drop--b{left:27%;top:30%;width:15px;height:21px;animation:waterfall-b 5.4s ease-in infinite}
+.water-drop--c{left:22%;top:46%;width:21px;height:28px;animation:waterfall-c 4.5s ease-in infinite}
+.water-drop--d{left:39%;top:37%;width:12px;height:17px;animation:waterfall-d 5.1s ease-in infinite}
+@keyframes waterfall-a{0%,8%{transform:translateY(0) rotate(-45deg) scale(.8);opacity:0}13%{opacity:.96}78%{transform:translateY(140px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(185px) rotate(-45deg) scale(.85);opacity:0}}
+@keyframes waterfall-b{0%,14%{transform:translateY(0) rotate(-45deg) scale(.75);opacity:0}19%{opacity:.95}80%{transform:translateY(150px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(195px) rotate(-45deg) scale(.85);opacity:0}}
+@keyframes waterfall-c{0%,5%{transform:translateY(0) rotate(-45deg) scale(.8);opacity:0}10%{opacity:.96}76%{transform:translateY(125px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(170px) rotate(-45deg) scale(.85);opacity:0}}
+@keyframes waterfall-d{0%,20%{transform:translateY(0) rotate(-45deg) scale(.7);opacity:0}25%{opacity:.9}79%{transform:translateY(135px) rotate(-45deg) scale(1);opacity:.85}100%{transform:translateY(180px) rotate(-45deg) scale(.8);opacity:0}}
 @media(max-width:560px){
-  .hero-scene-images .lotus-drop-original{object-position:30% center}
-  .hero-scene-images .lotus-drop-original--a{clip-path:polygon(12.5% 12%,13.5% 14%,14.5% 16.5%,15% 19%,14.8% 21%,13.8% 22.2%,12.5% 23%,11.2% 22.2%,10.2% 21%,10% 19%,10.5% 16.5%,11.5% 14%)}
-  .hero-scene-images .lotus-drop-original--b{clip-path:polygon(37% 17%,38.2% 19%,39.4% 21.3%,40% 23.5%,39.7% 25.2%,38.5% 26.2%,37% 27%,35.5% 26.2%,34.3% 25.2%,34% 23.5%,34.6% 21.3%,35.8% 19%)}
-  .hero-scene-images .lotus-drop-original--c{clip-path:polygon(31% 32%,32.2% 34%,33.4% 36.5%,34% 39%,33.7% 41%,32.5% 42.2%,31% 43%,29.5% 42.2%,28.3% 41%,28% 39%,28.6% 36.5%,29.8% 34%)}
-  @keyframes real-lotus-drop-a{0%,8%{transform:translateY(0);opacity:0}12%{opacity:1}78%{transform:translateY(105px);opacity:1}100%{transform:translateY(145px);opacity:0}}
-  @keyframes real-lotus-drop-b{0%,12%{transform:translateY(0);opacity:0}17%{opacity:1}80%{transform:translateY(115px);opacity:1}100%{transform:translateY(155px);opacity:0}}
-  @keyframes real-lotus-drop-c{0%,5%{transform:translateY(0);opacity:0}10%{opacity:1}76%{transform:translateY(95px);opacity:1}100%{transform:translateY(135px);opacity:0}}
+ .water-drop--a{left:12%;top:14%}.water-drop--b{left:36%;top:19%}.water-drop--c{left:30%;top:34%}.water-drop--d{left:48%;top:27%}
+ @keyframes waterfall-a{0%,8%{transform:translateY(0) rotate(-45deg) scale(.8);opacity:0}13%{opacity:.96}78%{transform:translateY(105px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(145px) rotate(-45deg) scale(.85);opacity:0}}
+ @keyframes waterfall-b{0%,14%{transform:translateY(0) rotate(-45deg) scale(.75);opacity:0}19%{opacity:.95}80%{transform:translateY(115px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(155px) rotate(-45deg) scale(.85);opacity:0}}
+ @keyframes waterfall-c{0%,5%{transform:translateY(0) rotate(-45deg) scale(.8);opacity:0}10%{opacity:.96}76%{transform:translateY(95px) rotate(-45deg) scale(1);opacity:.9}100%{transform:translateY(135px) rotate(-45deg) scale(.85);opacity:0}}
+ @keyframes waterfall-d{0%,20%{transform:translateY(0) rotate(-45deg) scale(.7);opacity:0}25%{opacity:.9}79%{transform:translateY(100px) rotate(-45deg) scale(1);opacity:.85}100%{transform:translateY(135px) rotate(-45deg) scale(.8);opacity:0}}
 }
-/* Si l'appareil demande moins d'animations, les gouttes restent visibles et immobiles. */
-@media(prefers-reduced-motion:reduce){
-  .hero-scene-images .lotus-drop-original{
-    animation:none!important;
-    transform:none!important;
-    opacity:.95!important;
-  }
-}
+@media(prefers-reduced-motion:reduce){.water-drop{animation:none!important;opacity:.95!important}}
