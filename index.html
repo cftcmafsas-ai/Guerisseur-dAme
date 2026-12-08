@@ -651,7 +651,7 @@ window.MON_UNIVERS_SSO_READY=(async()=>{
   {auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
  );
  window.addEventListener('message',async event=>{
-  let host='';try{host=new URL(event.origin).hostname.replace(/^www\\./,'')}catch{return}
+  let host='';try{host=new URL(event.origin).hostname.replace(/^www\./,'')}catch{return}
   if(host!=='mon-univers.rodolphetorrestirado.com'||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
   try{await central.auth.signOut({scope:'local'})}catch(error){console.warn('Déconnexion centrale Guérisseur de l’Âme',error)}
  });
