@@ -641,36 +641,42 @@ body{background:#e8f4ff;color:#143d78}
    La session Mon Univers est facultative : elle est récupérée si le site est ouvert depuis le cockpit,
    mais son absence ne doit jamais bloquer l’accès au site public. */
 window.MON_UNIVERS_SSO_READY=(async()=>{
- const params=new URLSearchParams(location.hash.slice(1));
- const accessToken=params.get('mu_sso_access'),refreshToken=params.get('mu_sso_refresh');
- const tokenHash=params.get('token_hash');
- if(!accessToken&&!refreshToken&&!(tokenHash&&params.get('type')==='magiclink')) return null;
  const central=window.supabase.createClient(
   'https://lsvfgknxxbhpsgptfxwt.supabase.co',
   'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',
   {auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
  );
- window.addEventListener('message',async event=>{
-  let host='';try{host=new URL(event.origin).hostname.replace(/^www\./,'')}catch{return}
+ let signoutTask=null;
+ const clearCentralSession=()=>{if(!signoutTask)signoutTask=central.auth.signOut({scope:'local'}).catch(error=>console.warn('Déconnexion centrale Guérisseur de l’Âme',error)).finally(()=>{signoutTask=null});return signoutTask;};
+ const signoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;
+ signoutChannel?.addEventListener('message',event=>{if(event.data?.type==='MU_CENTRAL_SIGNOUT')clearCentralSession();});
+ window.addEventListener('message',event=>{
+  let host='';try{host=new URL(event.origin).hostname.replace(/^www\\./,'')}catch{return}
   if(host!=='mon-univers.rodolphetorrestirado.com'||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
-  try{await central.auth.signOut({scope:'local'})}catch(error){console.warn('Déconnexion centrale Guérisseur de l’Âme',error)}
+  signoutChannel?.postMessage({type:'MU_CENTRAL_SIGNOUT'});
+  clearCentralSession();
  });
+ const params=new URLSearchParams(location.hash.slice(1));
+ const accessToken=params.get('mu_sso_access'),refreshToken=params.get('mu_sso_refresh');
+ const tokenHash=params.get('token_hash');
  if(accessToken&&refreshToken){
   history.replaceState(null,'',location.pathname+location.search);
   const {error}=await central.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
-  if(error) throw error;
+  if(error)throw error;
  }else if(tokenHash&&params.get('type')==='magiclink'){
   history.replaceState(null,'',location.pathname+location.search);
   const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
-  if(error) throw error;
+  if(error)throw error;
  }
+ const {data:sessionData,error:sessionError}=await central.auth.getSession();
+ if(sessionError)throw sessionError;
+ if(!sessionData.session?.user)return null;
  const {data,error}=await central.auth.getUser();
- if(error||!data?.user) throw error||new Error('Session Mon Univers non valide.');
+ if(error||!data?.user)throw error||new Error('Session Mon Univers non valide.');
  window.dispatchEvent(new CustomEvent('mon-univers-ready',{detail:{user:data.user}}));
  return data.user;
 })().catch(error=>{
  console.warn('Session Mon Univers facultative indisponible sur Guérisseur de l’Âme :',error);
  return null;
-});
-</script><script type="module" src="assets/i18n.js"></script></body>
+});</script><script type="module" src="assets/i18n.js"></script></body>
 </html>
