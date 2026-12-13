@@ -138,3 +138,109 @@ body[class*="page-"] .band{background:linear-gradient(120deg,var(--page-soft),#f
 body[class*="page-"] .band h2,body[class*="page-"] .band h3{color:var(--page-accent)}
 body[class*="page-"] .btn{background:linear-gradient(120deg,var(--page-soft),#fff);border-color:var(--page-border);color:var(--page-accent)}
 @media(max-width:760px){body:not(.home) .top{align-items:flex-start;flex-direction:column;gap:8px;padding:9px 12px}body:not(.home) .top nav{width:100%;justify-content:flex-start;padding-bottom:3px}body:not(.home) .top nav a{font-size:14px;padding:9px 14px}}
+
+
+/* Identité colorée propre à chaque rubrique : éviter le voile blanc commun aux pages intérieures. */
+body.page-pierres{
+ --page-accent:#d8792d;--page-soft:#ffeedb;--page-border:#efc99f;
+ --page-bg-start:#fff1df;--page-bg-end:#f8dfc2;--page-card:#fff8ee;
+ --page-text:#754b2b;--page-muted:#986b48;--page-nav:#f8dfc2;
+}
+body.page-dons{
+ --page-accent:#43895c;--page-soft:#e4f3e7;--page-border:#b9d9c0;
+ --page-bg-start:#edf8ee;--page-bg-end:#d8eedc;--page-card:#f5fbf4;
+ --page-text:#355d40;--page-muted:#64836b;--page-nav:#d9eedc;
+}
+body.page-familles{
+ --page-accent:#8870b4;--page-soft:#eee8fa;--page-border:#d4c8ed;
+ --page-bg-start:#f4effc;--page-bg-end:#e6dcf6;--page-card:#faf7ff;
+ --page-text:#554879;--page-muted:#80749d;--page-nav:#e8def8;
+}
+body.page-energeticien,body.page-chakras{
+ --page-accent:#8065b2;--page-soft:#eee8fa;--page-border:#d3c7eb;
+ --page-bg-start:#f4effc;--page-bg-end:#e5dcf5;--page-card:#faf7ff;
+ --page-text:#554879;--page-muted:#80749d;--page-nav:#e8def8;
+}
+body.page-magnetiseur{
+ --page-accent:#4d8eb5;--page-soft:#e4f1f8;--page-border:#c0dce9;
+ --page-bg-start:#edf7fc;--page-bg-end:#dceef7;--page-card:#f6fbfe;
+ --page-text:#365a70;--page-muted:#6b8798;--page-nav:#dceef7;
+}
+body.page-liberation{
+ --page-accent:#548c68;--page-soft:#e8f3e9;--page-border:#c7dfca;
+ --page-bg-start:#f0f8ef;--page-bg-end:#deeedf;--page-card:#f8fcf6;
+ --page-text:#3e6348;--page-muted:#718b76;--page-nav:#e0efe1;
+}
+body.page-chaman{
+ --page-accent:#a47755;--page-soft:#f5eadd;--page-border:#e5cfb9;
+ --page-bg-start:#fbf2e7;--page-bg-end:#efdfcc;--page-card:#fff9f1;
+ --page-text:#684b37;--page-muted:#92755f;--page-nav:#f2e3d3;
+}
+body.page-apropos{
+ --page-accent:#b07b52;--page-soft:#f7ecdf;--page-border:#e8d2bd;
+ --page-bg-start:#fbf3e9;--page-bg-end:#f1e2d0;--page-card:#fffaf4;
+ --page-text:#70513a;--page-muted:#987a63;--page-nav:#f2e4d5;
+}
+body.page-temoignages{
+ --page-accent:#9c803b;--page-soft:#f8f0d9;--page-border:#e8dcae;
+ --page-bg-start:#fcf8e9;--page-bg-end:#f2e9c9;--page-card:#fffdf4;
+ --page-text:#6e5d32;--page-muted:#93845c;--page-nav:#f5edcf;
+}
+body.page-contact{
+ --page-accent:#438b8b;--page-soft:#e3f2f0;--page-border:#bfdfdc;
+ --page-bg-start:#edf8f7;--page-bg-end:#d9eeeb;--page-card:#f6fcfb;
+ --page-text:#365f5e;--page-muted:#6c8c8a;--page-nav:#dcefed;
+}
+body.page-ventes{
+ --page-accent:#bf718e;--page-soft:#f8e7ed;--page-border:#e9c6d3;
+ --page-bg-start:#fff1f5;--page-bg-end:#f2dce5;--page-card:#fff9fb;
+ --page-text:#70485a;--page-muted:#987687;--page-nav:#f5e1e9;
+}
+body[class*="page-"]{
+ color:var(--page-text)!important;
+ background:linear-gradient(180deg,var(--page-bg-start) 0%,var(--page-bg-end) 100%)!important;
+}
+body[class*="page-"] h1,
+body[class*="page-"] h2,
+body[class*="page-"] h3,
+body[class*="page-"] h4{color:var(--page-accent)!important}
+body[class*="page-"] .lead{color:var(--page-muted)!important}
+body[class*="page-"] .top{
+ background:linear-gradient(105deg,var(--page-bg-start),var(--page-nav) 52%,var(--page-bg-end))!important;
+ border-bottom:1px solid var(--page-border)!important;
+ box-shadow:0 5px 18px rgba(70,80,70,.09)!important;
+}
+body[class*="page-"] .top nav a{
+ background:var(--page-soft)!important;color:var(--page-text)!important;
+ border-color:var(--page-border)!important;
+}
+body[class*="page-"] .wrap,
+body[class*="page-"] main{background:transparent!important;color:var(--page-text)!important}
+body[class*="page-"] .card,
+body[class*="page-"] .duo-card,
+body[class*="page-"] .color-system{
+ background:linear-gradient(145deg,var(--page-card),var(--page-soft))!important;
+ color:var(--page-text)!important;border:1px solid var(--page-border)!important;
+ box-shadow:0 7px 22px rgba(70,80,70,.07)!important;
+}
+body[class*="page-"] .card p,
+body[class*="page-"] .duo-card p,
+body[class*="page-"] .color-system p{color:var(--page-muted)!important}
+body[class*="page-"] .band{
+ background:linear-gradient(120deg,var(--page-soft),var(--page-bg-start))!important;
+ border:1px solid var(--page-border)!important;color:var(--page-text)!important;
+}
+body[class*="page-"] .band h2,
+body[class*="page-"] .band h3{color:var(--page-accent)!important}
+body[class*="page-"] .btn,
+body[class*="page-"] .duo-btn,
+body[class*="page-"] .color-system button{
+ background:linear-gradient(120deg,var(--page-soft),var(--page-bg-start))!important;
+ border:1px solid var(--page-border)!important;color:var(--page-accent)!important;
+}
+body[class*="page-"] footer{
+ background:linear-gradient(110deg,var(--page-bg-start),var(--page-soft),var(--page-bg-end))!important;
+ border-top:1px solid var(--page-border)!important;color:var(--page-muted)!important;
+}
+body[class*="page-"] footer a,
+body[class*="page-"] a{color:var(--page-accent)}
