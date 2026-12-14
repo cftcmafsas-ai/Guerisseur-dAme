@@ -667,6 +667,23 @@ window.MON_UNIVERS_SSO_READY=(async()=>{
   history.replaceState(null,'',location.pathname+location.search);
   const {error}=await central.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
   if(error)throw error;
+ }else if(window.parent!==window){
+  let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin}catch{}
+  if(['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin)){
+   const nonce=crypto.randomUUID();
+   const session=await new Promise(resolve=>{
+    const receive=event=>{
+     if(event.source!==window.parent||event.origin!==parentOrigin||event.data?.nonce!==nonce)return;
+     window.removeEventListener('message',receive);
+     resolve(event.data.type==='MU_CENTRAL_APP_SESSION_RESPONSE'&&event.data.app==='guerisseur-de-lame'?event.data.session:null);
+    };
+    window.addEventListener('message',receive);
+    window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:'guerisseur-de-lame'},parentOrigin);
+   });
+   if(!session?.access_token||!session?.refresh_token)throw new Error('Session centrale Univers indisponible.');
+   const {error}=await central.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});
+   if(error)throw error;
+  }
  }
  const {data:sessionData,error:sessionError}=await central.auth.getSession();
  if(sessionError)throw sessionError;
