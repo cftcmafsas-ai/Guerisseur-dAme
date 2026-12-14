@@ -652,7 +652,7 @@ window.MON_UNIVERS_SSO_READY=(async()=>{
  signoutChannel?.addEventListener('message',event=>{if(event.data?.type==='MU_CENTRAL_SIGNOUT')clearCentralSession();});
  window.addEventListener('message',event=>{
   let host='';try{host=new URL(event.origin).hostname.replace(/^www\./,'')}catch{return}
-  if(!['univers.rodolphetorrestirado.com'].includes(host)||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
+  if(!['mon-univers.rodolphetorrestirado.com'].includes(host)||event.source!==window.parent||event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
   signoutChannel?.postMessage({type:'MU_CENTRAL_SIGNOUT'});
   clearCentralSession();
  });
@@ -669,7 +669,7 @@ window.MON_UNIVERS_SSO_READY=(async()=>{
   if(error)throw error;
  }else if(window.parent!==window){
   let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin}catch{}
-  if(['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(parentOrigin)){
+  if(['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin)){
    const nonce=crypto.randomUUID();
    const session=await new Promise(resolve=>{
     const receive=event=>{
